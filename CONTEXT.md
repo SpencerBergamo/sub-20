@@ -10,7 +10,7 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-27: design only, no app code. The design below came from an interview with the owner. Next is build step 1; get the owner's go-ahead before starting it.
+As of 2026-12-27: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Next is build step 1; get the owner's go-ahead before starting it.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
@@ -70,7 +70,7 @@ Algorithm tables hold one widely used Algorithm per Case. Tests must prove that 
 
 ## Tech
 
-Expo development build, TypeScript, `zustand`. iOS ships first and is tested on the owner's iPhone; keep the code cross-platform for Android. All sampling and solving runs on the device.
+Expo development build (not Expo Go), TypeScript (`.tsx` for components, never `.jsx`), `zustand`. Bun is the package manager; add packages with `bunx expo install`. `ios/` and `android/` are generated and git-ignored: configure native behaviour in `app.json`. iOS ships first and is tested on the owner's iPhone; keep the code cross-platform for Android. All sampling and solving runs on the device.
 
 - **Camera**: `react-native-vision-camera` v5. Frame processors are now `useFrameOutput`, which needs `react-native-worklets`. Tutorials for v4 and earlier use the old API. Release every frame with `frame.dispose()` or the pipeline stalls.
 - **Colour**: our own TypeScript RGB → HSV / CIELAB helper. Red versus orange in warm light is the main risk.
