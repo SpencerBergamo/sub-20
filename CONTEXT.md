@@ -10,13 +10,14 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. The Cases for F2L (41), OLL (57) and PLL (21) are listed in `src/solver/*-cases.ts` and await the owner's review. F2L lookup and pair order are in `src/solver/f2l.ts`. Next in the solver is OLL and PLL lookup, including Two-look. The scanning and 3D prototypes have not been started.
+As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. The Cases for F2L (41), OLL (57) and PLL (21) are listed in `src/solver/*-cases.ts` and await the owner's review. The CFOP solver is complete: `solveCFOP` in `src/solver/cfop.ts`, with Two-look as an option. Next in build step 1 are the two iPhone prototypes and timing the solver on a phone.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
 - The app is English only.
 - F2L Algorithms are always done in the front-right Slot, so the solver rotates the cube (`y`) for the other Slots. Rotations count as Moves when choosing the pair order.
 - An F2L Algorithm is shown exactly as listed, even when a setup U turn runs into its own first U turn.
+- Two-look is one setting covering both OLL and PLL. Its PLL uses T and Y for the corners, then Ua, Ub, H and Z for the edges.
 - ZZ F2L is its own Step type, because it avoids F and B turns, and does not reuse the CFOP F2L table directly.
 
 ## User flow
