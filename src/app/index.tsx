@@ -1,4 +1,4 @@
-import { useTheme } from 'expo-router';
+import { Link, useTheme } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
@@ -10,6 +10,12 @@ export default function HomeScreen() {
       <Text style={[styles.body, { color: colors.text }]}>
         Learn CFOP, Roux and ZZ on your own cube.
       </Text>
+      <Link href="/prototype-cube" style={{ color: colors.primary, fontSize: 17, padding: 12 }}>
+        3D cube prototype
+      </Link>
+      <Link href="/prototype-scan" style={{ color: colors.primary, fontSize: 17, padding: 12 }}>
+        Scanning prototype
+      </Link>
     </View>
   );
 }

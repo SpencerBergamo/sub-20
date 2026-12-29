@@ -19,7 +19,7 @@ type Turn = {
   quarters: 1 | -1;
 };
 
-const TURNS = {
+export const TURNS = {
   U: { axis: 'y', layers: [1], quarters: 1 },
   D: { axis: 'y', layers: [-1], quarters: -1 },
   R: { axis: 'x', layers: [1], quarters: 1 },
