@@ -11,12 +11,15 @@ export const COLOURS = {
 } as const;
 export type ColourName = keyof typeof COLOURS;
 
-/** The standard cube with white up and green in front. Opposites: white-yellow, green-blue, red-orange. */
+/**
+ * The standard cube in the app's usual Hold: yellow on top, green facing the user.
+ * Opposites: white-yellow, green-blue, red-orange.
+ */
 export const SCHEME: Record<Face, ColourName> = {
-  U: 'white',
-  R: 'red',
+  U: 'yellow',
+  R: 'orange',
   F: 'green',
-  D: 'yellow',
-  L: 'orange',
+  D: 'white',
+  L: 'red',
   B: 'blue',
 };

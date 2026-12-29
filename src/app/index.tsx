@@ -1,33 +1,32 @@
-import { useTheme } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useRouter, useTheme } from 'expo-router';
+import { ScrollView, Text, View } from 'react-native';
+
+import { Button } from '@/components/button';
+import { useSession } from '@/store';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
+  const router = useRouter();
+  const clearNet = useSession((session) => session.clearNet);
 
   return (
-    <View style={styles.container}>
-      <Text style={[styles.title, { color: colors.text }]}>sub-20</Text>
-      <Text style={[styles.body, { color: colors.text }]}>
-        Learn CFOP, Roux and ZZ on your own cube.
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 32 }}
+    >
+      <Text style={{ color: colors.text, fontSize: 28, fontWeight: '700', textAlign: 'center' }}>
+        Learn CFOP on your own cube
       </Text>
-    </View>
+      <View style={{ gap: 12 }}>
+        <Button kind="primary" label="Scan a cube" onPress={() => router.push('/scan')} />
+        <Button
+          label="Enter colours by hand"
+          onPress={() => {
+            clearNet();
+            router.push('/net');
+          }}
+        />
+      </View>
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    padding: 24,
-  },
-  title: {
-    fontSize: 40,
-    fontWeight: '700',
-  },
-  body: {
-    fontSize: 17,
-    textAlign: 'center',
-  },
-});

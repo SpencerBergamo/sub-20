@@ -1,13 +1,6 @@
 import { COLOURS, SCHEME, type ColourName } from '../cube/colours';
 import { checkSolvable } from '../cube/solvable';
-import {
-  CORNER_STICKERS,
-  CORNERS,
-  EDGE_STICKERS,
-  EDGES,
-  FACES,
-  type Face,
-} from '../cube/stickers';
+import { CORNER_STICKERS, CORNERS, EDGE_STICKERS, EDGES, FACES, type Face } from '../cube/stickers';
 import { colourDistance, groupMiddles, matchToCentres, type RGB } from './colour';
 
 /** Scales a colour to full brightness, so that a dim blue is compared as a blue. */
@@ -54,12 +47,15 @@ const pieceKey = (a: number, b: number, c = 6) => (a * 7 + b) * 7 + c;
 [...CORNERS, ...EDGES].forEach((faces, piece) => {
   const [a, b, c] = faces.map((face) => FACES.indexOf(face));
   if (c === undefined) [pieceKey(a, b), pieceKey(b, a)].forEach((k) => REAL_PIECES.set(k, piece));
-  else [pieceKey(a, b, c), pieceKey(b, c, a), pieceKey(c, a, b)].forEach((k) => REAL_PIECES.set(k, piece));
+  else
+    [pieceKey(a, b, c), pieceKey(b, c, a), pieceKey(c, a, b)].forEach((k) =>
+      REAL_PIECES.set(k, piece),
+    );
 });
 const POSITIONS = [...CORNER_STICKERS, ...EDGE_STICKERS];
 
 export type ScanResult = {
-  /** All 54 stickers, with the cube held white up and green in front. */
+  /** All 54 stickers, with the cube in the Hold that SCHEME describes. */
   colours: ColourName[];
   /** True when more than one real cube fits, so the Net needs a closer look. */
   ambiguous: boolean;

@@ -10,7 +10,14 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. The Cases for F2L (41), OLL (57) and PLL (21) are listed in `src/solver/*-cases.ts` and await the owner's review. The CFOP solver is complete: `solveCFOP` in `src/solver/cfop.ts`, with Two-look as an option. Next in build step 1 are the two iPhone prototypes and timing the solver on a phone.
+As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone and the owner's review of the Case lists. Step 2, the complete CFOP flow, is under way: Scan, Net, Choose and Walkthrough all work in the app.
+- `src/cube`: cube model, Moves, notation, Solvable check, colours and Hold.
+- `src/solver`: `solveCFOP` in `cfop.ts`, with Two-look as an option. The Cases for F2L (41), OLL (57) and PLL (21) are in `*-cases.ts` and await the owner's review.
+- `src/scan`: camera sampling, automatic capture, reading a Scan, and the Net's messages.
+- `src/walkthrough`: Steps, Move cues and `Playback`, which holds all playing, Train and Reveal logic without React or 3D.
+- `src/app` and `src/components`: the screens. The prototypes are kept on the `prototype/3d-cube` branch.
+
+Not built yet in step 2: settings (Two-look, starting colour), and storage on the device (settings, resuming a Walkthrough, learning / learned marks).
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
@@ -66,7 +73,7 @@ Algorithm tables hold one widely used Algorithm per Case. Tests must prove that 
 
 ## Walkthrough
 
-- **Train mode** pauses on each Case with its key stickers highlighted; the user recalls it, then taps to reveal the name and Algorithm. **Watch mode** plays through.
+- **Train mode** pauses on each Case with its key stickers highlighted; the user recalls it, then taps to reveal the name and Algorithm. OLL and PLL Cases also show a flat picture of the top layer, because the 3D view hides the back and left stickers. **Watch mode** plays through.
 - Each Step shows what to look for, the goal, and the Moves in notation with a plain-English cue ("R: right side up").
 - Controls: Back, Play/Pause, Next, phase tabs, 0.5×–2× speed. At 1× a quarter turn takes about 0.6 s with a 0.4 s pause between Moves; the owner found 0.35 s with no pause too fast to follow. Back and Next go one Move at a time. Jumping by phase tab warns that the physical cube won't match unless the skipped Moves are done.
 - The 3D cube spins freely and stays where it is left; a Refocus button returns it to the Hold.
