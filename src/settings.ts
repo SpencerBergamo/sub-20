@@ -1,4 +1,7 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+import { onDevice } from './storage';
 
 type SettingsState = {
   /** Solve OLL and PLL as two easier Cases each. */
@@ -6,7 +9,12 @@ type SettingsState = {
   setTwoLook: (twoLook: boolean) => void;
 };
 
-export const useSettings = create<SettingsState>((set) => ({
-  twoLook: false,
-  setTwoLook: (twoLook) => set({ twoLook }),
-}));
+export const useSettings = create<SettingsState>()(
+  persist(
+    (set) => ({
+      twoLook: false,
+      setTwoLook: (twoLook) => set({ twoLook }),
+    }),
+    { name: 'settings', storage: onDevice() },
+  ),
+);

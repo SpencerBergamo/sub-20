@@ -36,7 +36,11 @@ export function Button({ label, onPress, kind = 'plain', disabled = false, style
         style,
       ]}
     >
-      <Text style={{ color: primary ? '#fff' : colors.text, fontSize: 17, fontWeight: '600' }}>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={{ color: primary ? '#fff' : colors.text, fontSize: 17, fontWeight: '600' }}
+      >
         {label}
       </Text>
     </Pressable>

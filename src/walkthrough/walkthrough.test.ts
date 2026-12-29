@@ -27,6 +27,11 @@ describe('buildWalkthrough', () => {
     },
   );
 
+  test('survives being stored as text', () => {
+    const walkthrough = buildWalkthrough(scrambled(4), { twoLook: true });
+    expect(JSON.parse(JSON.stringify(walkthrough))).toEqual(walkthrough);
+  });
+
   test('has no Steps for a solved cube', () => {
     expect(buildWalkthrough(SOLVED).steps).toEqual([]);
   });
@@ -127,6 +132,16 @@ describe('Playback', () => {
     playback.play();
     for (let i = 0; i < 600; i++) playback.tick(1 / 60);
     expect(playback.getState().index).toBe(4);
+  });
+
+  test('carries on from a saved position', () => {
+    const position = { index: 2, speed: 2, training: true };
+    const playback = new Playback(SOLVED, moves, [2], position);
+    expect(playback.getState()).toMatchObject({ ...position, playing: false, recalling: true });
+    expect(playback.cube).toEqual(applyMoves(SOLVED, ['R', 'U2']));
+    playback.back();
+    finishTurn(playback);
+    expect(playback.cube).toEqual(applyMove(SOLVED, 'R'));
   });
 
   test('Watch mode does not wait, and restart hides Cases again', () => {

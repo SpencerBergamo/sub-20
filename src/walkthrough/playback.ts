@@ -19,6 +19,9 @@ export type PlaybackState = {
   recalling: boolean;
 };
 
+/** Enough to carry on later from the same place, in the same way. */
+export type PlaybackPosition = Pick<PlaybackState, 'index' | 'speed' | 'training'>;
+
 /**
  * Plays a list of Moves on a cube. It knows nothing of React or 3D: a view calls `tick`
  * every frame and draws `cube` and `turning`; controls read `getState` and subscribe.
@@ -35,12 +38,17 @@ export class Playback {
   private state: PlaybackState;
 
   /** `recallPoints` are the Moves that begin an Algorithm. */
-  constructor(start: Cube, moves: readonly Move[], recallPoints: readonly number[] = []) {
+  constructor(
+    start: Cube,
+    moves: readonly Move[],
+    recallPoints: readonly number[] = [],
+    position: PlaybackPosition = { index: 0, speed: 1, training: true },
+  ) {
     this.moves = moves;
     this.cubes = [start];
     for (const move of moves) this.cubes.push(applyMove(this.cubes[this.cubes.length - 1], move));
     this.recallPoints = new Set(recallPoints);
-    this.state = { index: 0, playing: false, speed: 1, training: true, recalling: false };
+    this.state = { ...position, playing: false, recalling: false };
     this.update({});
   }
 
