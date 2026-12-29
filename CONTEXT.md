@@ -10,7 +10,7 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-27: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Next is build step 1; get the owner's go-ahead before starting it.
+As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). Next in the solver is CFOP, starting with the Cross. The scanning and 3D prototypes have not been started.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
