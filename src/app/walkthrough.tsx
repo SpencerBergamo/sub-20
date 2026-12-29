@@ -10,13 +10,14 @@ import { CubeView } from '@/components/cube-view';
 import { MarkButtons } from '@/components/mark-buttons';
 import { MoveList } from '@/components/move-list';
 import { Segments } from '@/components/segments';
+import { SpeedButton } from '@/components/speed-button';
 import { TopView } from '@/components/top-view';
 import { describeHold } from '@/cube/hold';
 import { useSavedWalkthrough } from '@/progress';
 import { useSettings } from '@/settings';
 import { useSession } from '@/store';
 import { moveCue } from '@/walkthrough/move-cue';
-import { Playback, SPEEDS, type PlaybackPosition } from '@/walkthrough/playback';
+import { Playback, type PlaybackPosition } from '@/walkthrough/playback';
 import {
   buildWalkthrough,
   CFOP_PHASES,
@@ -248,15 +249,7 @@ function Player({ walkthrough, resumeAt }: PlayerProps) {
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <Button style={{ flex: 1 }} label="Restart" onPress={() => playback.restart()} />
-              <Button
-                style={{ flex: 1 }}
-                label={`Speed ${speed}×`}
-                onPress={() =>
-                  playback.setSpeed(
-                    SPEEDS[(SPEEDS.indexOf(speed as (typeof SPEEDS)[number]) + 1) % SPEEDS.length],
-                  )
-                }
-              />
+              <SpeedButton speed={speed} onChange={(next) => playback.setSpeed(next)} />
               <Button
                 style={{ flex: 1 }}
                 label={training ? 'Train' : 'Watch'}

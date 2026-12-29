@@ -39,6 +39,7 @@ export default function HomeScreen() {
             router.push('/net');
           }}
         />
+        <Button label="Case Library" onPress={() => router.push('/library')} />
         <Button label="Settings" onPress={() => router.push('/settings')} />
       </View>
     </ScrollView>

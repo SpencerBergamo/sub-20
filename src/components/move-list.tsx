@@ -6,7 +6,7 @@ import type { WalkthroughStep } from '@/walkthrough/walkthrough';
 
 type MoveListProps = {
   moves: readonly Move[];
-  step: WalkthroughStep;
+  step: Pick<WalkthroughStep, 'start' | 'end' | 'case'>;
   /** The next Move, counted through the whole Walkthrough. */
   index: number;
   /** Shows a question mark in place of the Algorithm. */

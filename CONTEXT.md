@@ -18,7 +18,7 @@ As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone 
 - `src/settings.ts` and `src/progress.ts`: settings, the Walkthrough to resume, and marks per Case. `src/storage.ts` keeps each as a small file on the device.
 - `src/app` and `src/components`: the screens. The prototypes are kept on the `prototype/3d-cube` branch.
 
-Next is step 3, the Case Library.
+Step 3, the Case Library, is under way: `src/library` prepares each Case, with a picture, 3D demo, Setup and mark.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.

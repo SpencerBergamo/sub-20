@@ -10,13 +10,14 @@ import {
   EDGES,
   type Face,
 } from '../cube/stickers';
+import { f2lName, ollName, pllName } from '../solver/case-names';
 import { solveCFOP } from '../solver/cfop';
 
 export const CFOP_PHASES = ['Cross', 'F2L', 'OLL', 'PLL'] as const;
 export type PhaseName = (typeof CFOP_PHASES)[number];
 
 /** What to point at while the user recognises a Case. */
-type KeyPieces =
+export type KeyPieces =
   | { kind: 'pair'; pair: readonly [Face, Face] }
   | { kind: 'top-colour'; look: 'all' | 'edges' | 'corners' }
   | { kind: 'top-sides'; look: 'all' | 'edges' | 'corners' };
@@ -91,7 +92,7 @@ export function buildWalkthrough(
         goal: 'Both pieces in the front-right Slot, matching the centres',
       },
       setup,
-      { name: `F2L ${f2lCase.number}`, keyPieces: { kind: 'pair', pair }, algorithm },
+      { name: f2lName(f2lCase), keyPieces: { kind: 'pair', pair }, algorithm },
     );
   }
   for (const step of oll) {
@@ -105,7 +106,7 @@ export function buildWalkthrough(
       },
       setup,
       {
-        name: step.look === 'edges' ? step.case.name : `OLL ${step.case.number}`,
+        name: step.look === 'edges' ? step.case.name : ollName(step.case),
         keyPieces: { kind: 'top-colour', look },
         algorithm,
       },
@@ -120,7 +121,7 @@ export function buildWalkthrough(
         goal: look === 'corners' ? 'The top corners in place' : 'Every top piece in place',
       },
       setup,
-      { name: `${pllCase.name}-Perm`, keyPieces: { kind: 'top-sides', look }, algorithm },
+      { name: pllName(pllCase), keyPieces: { kind: 'top-sides', look }, algorithm },
     );
   }
   if (pll.finish.length > 0) {
