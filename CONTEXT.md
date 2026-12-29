@@ -10,7 +10,7 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. Next in the solver is CFOP F2L. The scanning and 3D prototypes have not been started.
+As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. The 41 CFOP F2L Cases are listed in `src/solver/f2l-cases.ts` and await the owner's review. Next in the solver is F2L lookup and pair order. The scanning and 3D prototypes have not been started.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.

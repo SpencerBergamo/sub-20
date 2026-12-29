@@ -30,6 +30,14 @@ _Avoid_: Pattern, situation
 A memorised move sequence that resolves one Case.
 _Avoid_: Method, formula, solution
 
+**Pair**:
+A bottom-layer corner and the middle-layer edge that belongs beside it, solved together in F2L.
+_Avoid_: Block (reserved for Roux)
+
+**Slot**:
+The place where one Pair belongs, such as front-right.
+_Avoid_: Hole, corner
+
 **Walkthrough**:
 The full solution of one scanned cube under a Method, presented as Phases and Steps.
 _Avoid_: Tutorial, guide, playback
