@@ -30,6 +30,14 @@ _Avoid_: Pattern, situation
 A memorised move sequence that resolves one Case.
 _Avoid_: Method, formula, solution
 
+**Pair**:
+A bottom-layer corner and the middle-layer edge that belongs beside it, solved together in F2L.
+_Avoid_: Block (reserved for Roux)
+
+**Slot**:
+The place where one Pair belongs, such as front-right.
+_Avoid_: Hole, corner
+
 **Walkthrough**:
 The full solution of one scanned cube under a Method, presented as Phases and Steps.
 _Avoid_: Tutorial, guide, playback
@@ -73,6 +81,10 @@ _Avoid_: Map, grid, 2D cube
 **Hold**:
 The way the user must physically grip the cube, stated as which colour is on top and which faces them.
 _Avoid_: Orientation (reserved for pieces), position
+
+**Starting colour**:
+The colour of the Cross, which is built on the bottom.
+_Avoid_: Base colour, cross colour
 
 **Solvable**:
 Describes a cube state that can be reached from a solved cube by legal turns alone.
