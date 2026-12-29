@@ -16,7 +16,7 @@ export default function ChooseScreen() {
   const { colors } = useTheme();
   const cube = useSession((session) => session.cube);
   const twoLook = useSettings((settings) => settings.twoLook);
-  if (!cube) return <Redirect href="/" />;
+  if (!cube) return <Redirect href="/cube" />;
 
   return (
     <ScrollView

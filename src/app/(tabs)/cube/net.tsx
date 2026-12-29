@@ -65,10 +65,10 @@ export default function NetScreen() {
           onPress={() => {
             if (!check.cube) return;
             confirmCube(check.cube);
-            router.push('/choose');
+            router.push('/cube/choose');
           }}
         />
-        <Button label="Scan again" onPress={() => router.replace('/scan')} />
+        <Button label="Scan again" onPress={() => router.dismissTo('/cube')} />
       </View>
     </ScrollView>
   );

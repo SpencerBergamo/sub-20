@@ -18,7 +18,7 @@ As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone 
 - `src/settings.ts` and `src/progress.ts`: settings, the Walkthrough to resume, and marks per Case. `src/storage.ts` keeps each as a small file on the device.
 - `src/app` and `src/components`: the screens. The prototypes are kept on the `prototype/3d-cube` branch.
 
-Step 3, the Case Library, is under way: `src/library` prepares each Case, with a picture, 3D demo, Setup and mark.
+Step 3, the Case Library, is built and the owner is happy that its Cases work: `src/library` prepares each Case, with a picture, 3D demo, Setup and mark.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
@@ -29,6 +29,8 @@ Unconfirmed assumptions, to check with the owner when they become relevant:
 - ZZ F2L is its own Step type, because it avoids F and B turns, and does not reuse the CFOP F2L table directly.
 
 ## User flow
+
+Four tabs at the bottom: **Home** (resume, scan, Cases being learned), **Cube** (steps 1 to 4 below, opening on the scanner), **Library** (the Case Library) and **Profile** (Cases learned, settings). The Walkthrough and Case demos cover the tab bar, because the 3D cube and its controls need the room.
 
 1. **Scan**
    - Live video, one face at a time, in any order and any way up. The centre says which face it is; of the 4,096 ways the six could be turned, the app keeps the one that makes a real cube. Nearly solved cubes can fit more than one, so the Net then asks for a closer check. This replaced a fixed guided order, which was easy to get wrong.

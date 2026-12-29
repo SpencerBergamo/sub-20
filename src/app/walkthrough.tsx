@@ -156,7 +156,7 @@ function Player({ walkthrough, resumeAt }: PlayerProps) {
         {moves.length === 0 ? (
           <>
             <Text style={[text, { fontSize: 22, fontWeight: '700' }]}>Already solved</Text>
-            <Button kind="primary" label="Scan a cube" onPress={() => router.dismissTo('/')} />
+            <Button kind="primary" label="Scan a cube" onPress={() => router.dismissTo('/cube')} />
           </>
         ) : !started ? (
           <>
@@ -194,7 +194,7 @@ function Player({ walkthrough, resumeAt }: PlayerProps) {
             <Button
               kind="primary"
               label="Scan another cube"
-              onPress={() => router.dismissTo('/')}
+              onPress={() => router.dismissTo('/cube')}
             />
           </>
         ) : (

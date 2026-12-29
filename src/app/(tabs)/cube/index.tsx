@@ -1,4 +1,4 @@
-import { useRouter, useTheme } from 'expo-router';
+import { useIsFocused, useRouter, useTheme } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -24,18 +24,15 @@ import { useSession } from '@/store';
 const FRAMES_PER_SAMPLE = 3;
 
 export default function ScanScreen() {
-  const router = useRouter();
   const { hasPermission, canRequestPermission, requestPermission } = useCameraPermission();
   const device = useCameraDevice('back');
-  const enterByHand = { label: 'Enter colours by hand', onPress: () => router.replace('/net') };
-  const clearNet = useSession((session) => session.clearNet);
+  const isFocused = useIsFocused();
+  const enterByHand = useEnterByHand();
 
   useEffect(() => {
-    clearNet();
-  }, [clearNet]);
-  useEffect(() => {
-    if (canRequestPermission) requestPermission();
-  }, [canRequestPermission, requestPermission]);
+    // Tabs load before they are opened, so wait until the user is really here.
+    if (isFocused && canRequestPermission) requestPermission();
+  }, [isFocused, canRequestPermission, requestPermission]);
 
   if (!hasPermission) {
     return (
@@ -43,18 +40,29 @@ export default function ScanScreen() {
         {!canRequestPermission && (
           <Button kind="primary" label="Open Settings" onPress={() => Linking.openSettings()} />
         )}
-        <Button {...enterByHand} />
+        <Button label="Enter colours by hand" onPress={enterByHand} />
       </Notice>
     );
   }
   if (!device) {
     return (
       <Notice text="No camera was found on this device.">
-        <Button kind="primary" {...enterByHand} />
+        <Button kind="primary" label="Enter colours by hand" onPress={enterByHand} />
       </Notice>
     );
   }
-  return <Scanner device={device} />;
+  // Leaving this screen releases the camera, and coming back starts a new Scan.
+  return isFocused ? <Scanner device={device} /> : null;
+}
+
+/** Opens the Net with only its centres filled in. */
+function useEnterByHand() {
+  const router = useRouter();
+  const clearNet = useSession((session) => session.clearNet);
+  return () => {
+    clearNet();
+    router.push('/cube/net');
+  };
 }
 
 function Scanner({ device }: { device: NonNullable<ReturnType<typeof useCameraDevice>> }) {
@@ -64,6 +72,7 @@ function Scanner({ device }: { device: NonNullable<ReturnType<typeof useCameraDe
   const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
   const setNet = useSession((session) => session.setNet);
+  const enterByHand = useEnterByHand();
 
   const camera = useRef<CameraRef>(null);
   const latest = useRef<{ state: CaptureState; sample?: GridSample }>({ state: NOTHING_CAPTURED });
@@ -89,7 +98,7 @@ function Scanner({ device }: { device: NonNullable<ReturnType<typeof useCameraDe
       if (next.captured.length === 6) {
         const { colours, ambiguous } = readScan(next.captured);
         setNet(colours, ambiguous);
-        router.replace('/net');
+        router.push('/cube/net');
       }
     },
     [router, setNet],
@@ -135,7 +144,7 @@ function Scanner({ device }: { device: NonNullable<ReturnType<typeof useCameraDe
     setCameraKey((key) => key + 1); // a fresh camera also clears the locks
   };
 
-  const size = Math.min(screenWidth, screenHeight * 0.5);
+  const size = Math.min(screenWidth, screenHeight * 0.45);
   const guide = size * GUIDE_SHARE;
   return (
     <View
@@ -175,7 +184,8 @@ function Scanner({ device }: { device: NonNullable<ReturnType<typeof useCameraDe
       </Text>
       <View style={{ flexDirection: 'row', gap: 12, paddingHorizontal: 16 }}>
         <Button style={{ flex: 1 }} label="Start again" onPress={startAgain} />
-        <Button style={{ flex: 1 }} label="Capture now" onPress={captureNow} />
+        <Button style={{ flex: 1 }} label="By hand" onPress={enterByHand} />
+        <Button style={{ flex: 1 }} label="Capture" onPress={captureNow} />
       </View>
     </View>
   );
