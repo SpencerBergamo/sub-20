@@ -26,6 +26,7 @@ export default function HomeScreen() {
             router.push('/net');
           }}
         />
+        <Button label="Settings" onPress={() => router.push('/settings')} />
       </View>
     </ScrollView>
   );

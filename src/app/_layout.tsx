@@ -14,6 +14,7 @@ export default function RootLayout() {
           <Stack.Screen name="scan" options={{ title: 'Scan' }} />
           <Stack.Screen name="net" options={{ title: 'Check the colours' }} />
           <Stack.Screen name="choose" options={{ title: 'Choose' }} />
+          <Stack.Screen name="settings" options={{ title: 'Settings' }} />
           <Stack.Screen name="walkthrough" options={{ title: 'CFOP', gestureEnabled: false }} />
         </Stack>
         <StatusBar style="auto" />

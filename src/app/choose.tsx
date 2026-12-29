@@ -1,6 +1,7 @@
 import { Redirect, useRouter, useTheme } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { useSettings } from '@/settings';
 import { useSession } from '@/store';
 
 const CHOICES = [
@@ -14,6 +15,7 @@ export default function ChooseScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const cube = useSession((session) => session.cube);
+  const twoLook = useSettings((settings) => settings.twoLook);
   if (!cube) return <Redirect href="/" />;
 
   return (
@@ -40,7 +42,9 @@ export default function ChooseScreen() {
         >
           <View style={{ gap: 4 }}>
             <Text style={{ color: colors.text, fontSize: 22, fontWeight: '700' }}>{name}</Text>
-            <Text style={{ color: colors.text, fontSize: 16, opacity: 0.7 }}>{detail}</Text>
+            <Text style={{ color: colors.text, fontSize: 16, opacity: 0.7 }}>
+              {name === 'CFOP' && twoLook ? 'Cross, F2L, Two-look OLL and PLL' : detail}
+            </Text>
           </View>
         </Pressable>
       ))}

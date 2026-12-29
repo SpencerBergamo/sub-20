@@ -12,6 +12,7 @@ import { Segments } from '@/components/segments';
 import { TopView } from '@/components/top-view';
 import { SCHEME } from '@/cube/colours';
 import type { Cube } from '@/cube/cube';
+import { useSettings } from '@/settings';
 import { useSession } from '@/store';
 import { moveCue } from '@/walkthrough/move-cue';
 import { Playback, SPEEDS } from '@/walkthrough/playback';
@@ -31,7 +32,8 @@ function Player({ cube }: { cube: Cube }) {
   const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
 
-  const [{ moves, steps }] = useState(() => buildWalkthrough(cube));
+  const twoLook = useSettings((settings) => settings.twoLook);
+  const [{ moves, steps }] = useState(() => buildWalkthrough(cube, { twoLook }));
   const [playback] = useState(
     () =>
       new Playback(

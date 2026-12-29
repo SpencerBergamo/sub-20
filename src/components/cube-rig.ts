@@ -22,6 +22,7 @@ export class CubeRig {
   private readonly bright = stickerMaterials(1);
   private readonly dim = stickerMaterials(0.06);
   private refocusing = false;
+  private shown: { cube: Cube; highlighted: ReadonlySet<number> | null; move?: Move } | null = null;
 
   constructor() {
     const plastic = new THREE.MeshLambertMaterial({ color: '#141414' });
@@ -49,8 +50,29 @@ export class CubeRig {
     });
   }
 
-  /** Shows a cube state. When `highlighted` is given, every other sticker is dimmed. */
-  paint(cube: Cube, highlighted: ReadonlySet<number> | null) {
+  /**
+   * Shows a cube state, and the Move under way if there is one. When `highlighted` is
+   * given, every other sticker is dimmed. Call it every frame: it repaints only on change.
+   */
+  show(
+    cube: Cube,
+    highlighted: ReadonlySet<number> | null,
+    turning: { move: Move; progress: number } | null,
+  ) {
+    const move = turning?.move;
+    // A Move can also end without changing the cube, when it is abandoned by Restart.
+    if (
+      this.shown?.cube !== cube ||
+      this.shown.highlighted !== highlighted ||
+      this.shown.move !== move
+    ) {
+      this.paint(cube, highlighted);
+      this.shown = { cube, highlighted, move };
+    }
+    if (turning) this.turn(turning.move, turning.progress);
+  }
+
+  private paint(cube: Cube, highlighted: ReadonlySet<number> | null) {
     for (const { group, home } of this.cubies) {
       group.position.copy(home);
       group.quaternion.identity();
@@ -62,7 +84,7 @@ export class CubeRig {
   }
 
   /** Shows a Move part way through, from 0 to 1. */
-  turn(move: Move, progress: number) {
+  private turn(move: Move, progress: number) {
     const { axis, layers, quarters } = TURNS[move[0] as MoveFamily];
     const amount = move.endsWith('2') ? 2 : move.endsWith("'") ? -1 : 1;
     const eased = progress * progress * (3 - 2 * progress);

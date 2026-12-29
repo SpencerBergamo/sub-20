@@ -1,10 +1,8 @@
 /* eslint-disable react/no-unknown-property -- three.js elements, not DOM ones */
 import { Canvas, useFrame } from '@react-three/fiber/native';
-import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
-import type { Cube } from '@/cube/cube';
 import type { Playback } from '@/walkthrough/playback';
 
 import type { CubeRig } from './cube-rig';
@@ -40,12 +38,6 @@ export function CubeView({ rig, playback, highlighted }: CubeViewProps) {
 }
 
 function Animate({ rig, playback, highlighted }: CubeViewProps) {
-  const painted = useRef<{ cube: Cube; highlighted: ReadonlySet<number> | null } | null>(null);
-
-  useEffect(() => {
-    painted.current = null;
-  }, [rig, playback]);
-
   useFrame(({ gl, camera, size }, delta) => {
     // The field of view is vertical, so step back when the view is taller than it is wide.
     camera.position.setZ(CAMERA_DISTANCE / Math.min(1, size.width / size.height));
@@ -58,12 +50,7 @@ function Animate({ rig, playback, highlighted }: CubeViewProps) {
     playback.tick(seconds);
     rig.tick(seconds);
 
-    const { cube, turning } = playback;
-    if (painted.current?.cube !== cube || painted.current.highlighted !== highlighted) {
-      rig.paint(cube, highlighted);
-      painted.current = { cube, highlighted };
-    }
-    if (turning) rig.turn(turning.move, turning.progress);
+    rig.show(playback.cube, highlighted, playback.turning);
   });
   return null;
 }

@@ -15,9 +15,10 @@ As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone 
 - `src/solver`: `solveCFOP` in `cfop.ts`, with Two-look as an option. The Cases for F2L (41), OLL (57) and PLL (21) are in `*-cases.ts` and await the owner's review.
 - `src/scan`: camera sampling, automatic capture, reading a Scan, and the Net's messages.
 - `src/walkthrough`: Steps, Move cues and `Playback`, which holds all playing, Train and Reveal logic without React or 3D.
+- `src/settings.ts`: Two-look so far, kept only until the app closes.
 - `src/app` and `src/components`: the screens. The prototypes are kept on the `prototype/3d-cube` branch.
 
-Not built yet in step 2: settings (Two-look, starting colour), and storage on the device (settings, resuming a Walkthrough, learning / learned marks).
+Not built yet in step 2: the starting colour setting, and storage on the device (settings, resuming a Walkthrough, learning / learned marks).
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
