@@ -23,12 +23,13 @@ Unconfirmed assumptions, to check with the owner when they become relevant:
 ## User flow
 
 1. **Scan**
-   - Live video, one face at a time, in a fixed guided order with turn cues. The order matters: a centre identifies a face but not its rotation.
+   - Live video, one face at a time, in any order and any way up. The centre says which face it is; of the 4,096 ways the six could be turned, the app keeps the one that makes a real cube. Nearly solved cubes can fit more than one, so the Net then asks for a closer check. This replaced a fixed guided order, which was easy to get wrong.
    - Capture fires automatically once the reading is stable, with a manual shutter as fallback.
-   - A small 3D cube at the bottom centre shows which faces remain.
-   - Sticker colours are calibrated from the six scanned centres, so any scheme of six distinct colours works.
+   - Six colour marks show which faces are done, with a tick on each. Showing a finished face again says so.
+   - Stickers are matched to the six scanned centres, nine to each. The centres are then named together as the six standard colours, whose layout is fixed: white opposite yellow, green opposite blue, red opposite orange.
+   - Read each centre round its rim, because the white one often has a logo. Lock exposure and white balance after the first face.
    - The camera can be skipped in favour of entering colours in the Net. Simulators rely on this path.
-2. **Net**: always shown after a Scan, for tap-to-fix and confirmation. A misread can still produce a different Solvable cube, so passing validation does not replace confirmation.
+2. **Net**: always shown after a Scan, in the standard colours and never the measured ones, for tap-to-fix and confirmation. A misread can still produce a different Solvable cube, so passing validation does not replace confirmation.
 3. **Validate**: must pass before any solver runs (see below).
 4. **Choose**: CFOP, Roux, ZZ or Quick Solve.
 5. **Walkthrough**: opens with the Hold, then runs through Phases and Steps.
@@ -67,7 +68,7 @@ Algorithm tables hold one widely used Algorithm per Case. Tests must prove that 
 
 - **Train mode** pauses on each Case with its key stickers highlighted; the user recalls it, then taps to reveal the name and Algorithm. **Watch mode** plays through.
 - Each Step shows what to look for, the goal, and the Moves in notation with a plain-English cue ("R: right side up").
-- Controls: Back, Play/Pause, Next, phase tabs, 0.5×–2× speed. Back and Next go one Move at a time. Jumping by phase tab warns that the physical cube won't match unless the skipped Moves are done.
+- Controls: Back, Play/Pause, Next, phase tabs, 0.5×–2× speed. At 1× a quarter turn takes about 0.6 s with a 0.4 s pause between Moves; the owner found 0.35 s with no pause too fast to follow. Back and Next go one Move at a time. Jumping by phase tab warns that the physical cube won't match unless the skipped Moves are done.
 - The 3D cube spins freely and stays where it is left; a Refocus button returns it to the Hold.
 - A lost user restarts or starts a new Scan. The owner rejected a mid-Walkthrough "I'm lost" rescan.
 
@@ -77,11 +78,12 @@ Expo development build (not Expo Go), TypeScript (`.tsx` for components, never `
 
 - **Camera**: `react-native-vision-camera` v5. Frame processors are now `useFrameOutput`, which needs `react-native-worklets`. Tutorials for v4 and earlier use the old API. Release every frame with `frame.dispose()` or the pipeline stalls.
 - **Colour**: our own TypeScript RGB → HSV / CIELAB helper. Red versus orange in warm light is the main risk.
-- **3D**: `expo-gl`, `three`, `@react-three/fiber`. Provisional until the prototype proves smooth on a phone.
+- **3D**: `expo-gl`, `three`, `@react-three/fiber`. The prototype ran smoothly in a Release build on the owner's iPhone. `expo-gl` queues frames without limit, so wait for each one (`gl.getError()`) or a slow phone falls behind unseen. The iOS simulator draws on the CPU at about 3 fps, so never judge speed there.
 - **Solver**: our own (ADR 0001). `cube-solver` is for tests only; it accepts a scramble, not a cube state, and its Cross is sometimes one Move longer than the shortest.
 - **Quick Solve**: `cubejs` is the first candidate, not yet evaluated.
 - **Notation**: `cubing/alg` for parsing and inverting. Its solver and 3D viewer are not used.
 - **Performance**: Hermes has no JIT, so measure solver speed on a phone; Node timings are misleading.
+- **Day-to-day testing**: a debug build on the owner's iPhone with the dev server (`bun start`), so edits appear without a rebuild. The owner does not want Release builds in the normal loop. For closer-to-real speed use `bunx expo start --dev-client --no-dev --minify`.
 
 Stored on the device: settings, the current Walkthrough (to resume), and a learning / learned mark per Case.
 
@@ -96,4 +98,4 @@ Stored on the device: settings, the current Walkthrough (to resume), and a learn
 
 ## Out of scope for v1
 
-Accounts, subscriptions, timer, solve history, drills and spaced repetition, finger tricks, alternative Algorithms, ZBLL, colour neutrality, picture cubes, and free-form scanning (turning the cube in any order while the app tracks it). Free-form scanning is the owner's preferred long-term experience.
+Cubes with non-standard colours, accounts, subscriptions, timer, solve history, drills and spaced repetition, finger tricks, alternative Algorithms, ZBLL, colour neutrality, picture cubes, and free-form scanning (reading the cube while it moves, with no need to hold each face still). Free-form scanning is the owner's preferred long-term experience.
