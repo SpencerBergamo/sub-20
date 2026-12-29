@@ -1,7 +1,8 @@
 import { SOLVED, type Cube } from '../cube/cube';
 import { nameByCentres } from '../cube/hold';
-import { applyMove, type Move } from '../cube/moves';
+import { type Move } from '../cube/moves';
 import { EDGES } from '../cube/stickers';
+import { edgePaths } from './placements';
 
 /** Listed most comfortable first: of equally short solutions, the search takes the earliest. */
 const CROSS_MOVES = (['R', 'L', 'U', 'D', 'F', 'B'] as const).flatMap((face): Move[] => [
@@ -12,8 +13,6 @@ const CROSS_MOVES = (['R', 'L', 'U', 'D', 'F', 'B'] as const).flatMap((face): Mo
 
 const CROSS_EDGES = EDGES.flatMap((faces, edge) => (faces[0] === 'D' ? [edge] : []));
 
-/** Ways one edge can sit: 12 positions, each flipped or not, numbered position * 2 + flip. */
-const PLACEMENTS = 24;
 /** Bits needed to hold one placement. */
 const BITS = 5;
 const MASK = (1 << BITS) - 1;
@@ -22,14 +21,7 @@ const STATE_COUNT = 190_080;
 const UNREACHED = 255;
 
 /** NEXT_PLACEMENT[move][placement] is where the Move takes an edge from that placement. */
-const NEXT_PLACEMENT = CROSS_MOVES.map((move) => {
-  const next = new Uint8Array(PLACEMENTS);
-  const { edges, edgeFlips } = applyMove(SOLVED, move);
-  edges.forEach((from, to) => {
-    for (const flip of [0, 1]) next[from * 2 + flip] = to * 2 + ((flip + edgeFlips[to]) % 2);
-  });
-  return next;
-});
+const NEXT_PLACEMENT = CROSS_MOVES.map((move) => edgePaths([move]));
 
 /** The four Cross edges' placements packed into one number, five bits each. */
 function crossState(cube: Cube): number {
