@@ -10,7 +10,7 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). Next in the solver is CFOP, starting with the Cross. The scanning and 3D prototypes have not been started.
+As of 2026-12-29: the Expo app is scaffolded for iOS and Android (SDK 58, one placeholder screen, camera and 3D libraries installed but unused). No features yet. The design below came from an interview with the owner. Build step 1 is under way: the cube model, Moves, notation and Solvable check are in `src/cube`, with tests (`bun run test`). The Cross search is in `src/solver`; its table build still needs timing on a phone. Next in the solver is CFOP F2L. The scanning and 3D prototypes have not been started.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
@@ -75,7 +75,7 @@ Expo development build (not Expo Go), TypeScript (`.tsx` for components, never `
 - **Camera**: `react-native-vision-camera` v5. Frame processors are now `useFrameOutput`, which needs `react-native-worklets`. Tutorials for v4 and earlier use the old API. Release every frame with `frame.dispose()` or the pipeline stalls.
 - **Colour**: our own TypeScript RGB → HSV / CIELAB helper. Red versus orange in warm light is the main risk.
 - **3D**: `expo-gl`, `three`, `@react-three/fiber`. Provisional until the prototype proves smooth on a phone.
-- **Solver**: our own (ADR 0001). `cube-solver` is for tests only; it accepts a scramble, not a cube state.
+- **Solver**: our own (ADR 0001). `cube-solver` is for tests only; it accepts a scramble, not a cube state, and its Cross is sometimes one Move longer than the shortest.
 - **Quick Solve**: `cubejs` is the first candidate, not yet evaluated.
 - **Notation**: `cubing/alg` for parsing and inverting. Its solver and 3D viewer are not used.
 - **Performance**: Hermes has no JIT, so measure solver speed on a phone; Node timings are misleading.
