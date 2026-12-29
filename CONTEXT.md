@@ -10,7 +10,7 @@ Read alongside this file:
 
 ## Status
 
-As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone and the owner's review of the Case lists. Step 2, the complete CFOP flow, is under way: Scan, Net, Choose and Walkthrough all work in the app.
+As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone and the owner's review of the Case lists. Step 2, the complete CFOP flow, is built: Scan, Net, Choose, Walkthrough, settings and saved progress all work in the app.
 - `src/cube`: cube model, Moves, notation, Solvable check, colours and Hold.
 - `src/solver`: `solveCFOP` in `cfop.ts`, with Two-look as an option. The Cases for F2L (41), OLL (57) and PLL (21) are in `*-cases.ts` and await the owner's review.
 - `src/scan`: camera sampling, automatic capture, reading a Scan, and the Net's messages.
@@ -18,7 +18,7 @@ As of 2026-12-29: build step 1 is done, apart from timing the solver on a phone 
 - `src/settings.ts` and `src/progress.ts`: settings, the Walkthrough to resume, and marks per Case. `src/storage.ts` keeps each as a small file on the device.
 - `src/app` and `src/components`: the screens. The prototypes are kept on the `prototype/3d-cube` branch.
 
-Not built yet in step 2: the starting colour setting.
+Next is step 3, the Case Library.
 
 Unconfirmed assumptions, to check with the owner when they become relevant:
 - Restart returns to the first Move of the same Walkthrough.
@@ -66,7 +66,7 @@ On failure, return to the Net with a plain explanation, highlighting suspect sti
 - **Lookup** for memorised Cases: CFOP F2L, OLL, PLL, CMLL. **Search** for intuitive Steps: Cross, EOLine, Roux blocks, LSE.
 - Each CFOP F2L pair is one Step: any setup moves, then the recognised Case. Choose the pair order with the fewest total moves.
 - Last layer defaults to full OLL/PLL; Two-look is a setting.
-- The starting colour is fixed: white on the bottom, yellow on top by default, changeable in settings.
+- The starting colour is fixed: white on the bottom, yellow on top by default, changeable in settings. Green faces the user, or white when green is on the top or bottom. The Net is shown in the same Hold as the Walkthrough, so the cube is not flipped between them.
 - The 3D cube always matches the physical cube, so whole-cube rotations are explicit Moves.
 - Quick Solve is one flat move list with no Phases. Describe it as short, never "optimal".
 

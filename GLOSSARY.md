@@ -82,6 +82,10 @@ _Avoid_: Map, grid, 2D cube
 The way the user must physically grip the cube, stated as which colour is on top and which faces them.
 _Avoid_: Orientation (reserved for pieces), position
 
+**Starting colour**:
+The colour of the Cross, which is built on the bottom.
+_Avoid_: Base colour, cross colour
+
 **Solvable**:
 Describes a cube state that can be reached from a solved cube by legal turns alone.
 _Avoid_: Valid (ambiguous with merely having nine stickers of each colour)

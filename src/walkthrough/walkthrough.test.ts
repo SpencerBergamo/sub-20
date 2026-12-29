@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { COLOURS, SCHEME, type ColourName } from '../cube/colours';
 import { isSolved, SOLVED, toStickers } from '../cube/cube';
+import { describeHold } from '../cube/hold';
 import { ALL_MOVES, applyMove, applyMoves } from '../cube/moves';
 import type { Face } from '../cube/stickers';
 import { scrambleMoves } from '../cube/test-scramble';
@@ -26,6 +28,32 @@ describe('buildWalkthrough', () => {
       }
     },
   );
+
+  test.each(Object.keys(COLOURS) as ColourName[])('builds on %s', (startingColour) => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const { cube, moves, steps } = buildWalkthrough(scrambled(seed), { startingColour });
+      expect(isSolved(applyMoves(cube, moves))).toBe(true);
+      expect(steps[0].lookFor).toContain(startingColour);
+
+      const crossed = toStickers(applyMoves(cube, moves.slice(0, steps[0].end)));
+      const bottomEdges = [28, 30, 31, 32, 34].map((sticker) => SCHEME[crossed[sticker]]);
+      expect(new Set(bottomEdges)).toEqual(new Set([startingColour]));
+
+      for (const { case: recognised, lookFor } of steps) {
+        if (!recognised) continue;
+        const at = applyMoves(cube, moves.slice(0, recognised.algorithmStart));
+        const lit = keyStickers(at, recognised.keyPieces).map((s) => SCHEME[toStickers(at)[s]]);
+        if (recognised.keyPieces.kind === 'pair') {
+          expect(lit).toHaveLength(5);
+          for (const colour of lit) expect(lookFor).toContain(colour);
+        }
+        if (recognised.keyPieces.kind === 'top-colour') {
+          expect(new Set(lit)).toEqual(new Set([describeHold(cube).top]));
+          expect(lit).toHaveLength(9);
+        }
+      }
+    }
+  });
 
   test('survives being stored as text', () => {
     const walkthrough = buildWalkthrough(scrambled(4), { twoLook: true });

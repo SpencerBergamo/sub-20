@@ -1,11 +1,14 @@
 import { useRouter, useTheme } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { NetView } from '@/components/net-view';
-import { COLOURS, SCHEME, type ColourName } from '@/cube/colours';
+import { Palette } from '@/components/palette';
+import type { ColourName } from '@/cube/colours';
+import { describeHold, holdFor } from '@/cube/hold';
 import { checkNet } from '@/scan/net';
+import { useSettings } from '@/settings';
 import { useSession } from '@/store';
 
 export default function NetScreen() {
@@ -14,6 +17,9 @@ export default function NetScreen() {
   const { width } = useWindowDimensions();
   const { net, ambiguous, setNet, confirmCube } = useSession();
   const [brush, setBrush] = useState<ColourName>('white');
+
+  const hold = holdFor(useSettings((settings) => settings.startingColour));
+  const { top, front } = describeHold(hold);
 
   const check = checkNet(net);
   const message = !check.cube
@@ -28,11 +34,12 @@ export default function NetScreen() {
       contentContainerStyle={{ padding: 16, gap: 20 }}
     >
       <Text style={{ color: colors.text, fontSize: 17, textAlign: 'center' }}>
-        Hold your cube with {SCHEME.U} on top and {SCHEME.F} facing you. To change a sticker, pick a
-        colour, then tap the sticker.
+        Hold your cube with {top} on top and {front} facing you. To change a sticker, pick a colour,
+        then tap the sticker.
       </Text>
       <NetView
         net={net}
+        hold={hold}
         width={Math.min(width - 32, 560)}
         suspects={check.cube ? [] : check.suspects}
         onPressSticker={(sticker) =>
@@ -42,7 +49,7 @@ export default function NetScreen() {
           )
         }
       />
-      <Palette brush={brush} onPick={setBrush} />
+      <Palette selected={brush} onPick={setBrush} />
       <Text
         selectable
         accessibilityLiveRegion="polite"
@@ -64,41 +71,5 @@ export default function NetScreen() {
         <Button label="Scan again" onPress={() => router.replace('/scan')} />
       </View>
     </ScrollView>
-  );
-}
-
-function Palette({ brush, onPick }: { brush: ColourName; onPick: (colour: ColourName) => void }) {
-  const { colors } = useTheme();
-  return (
-    <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10 }}>
-      {(Object.keys(COLOURS) as ColourName[]).map((name) => (
-        <Pressable
-          key={name}
-          accessibilityRole="button"
-          accessibilityLabel={name}
-          accessibilityState={{ selected: name === brush }}
-          onPress={() => onPick(name)}
-          style={{
-            padding: 3,
-            borderRadius: 14,
-            borderCurve: 'continuous',
-            borderWidth: 3,
-            borderColor: name === brush ? colors.primary : 'transparent',
-          }}
-        >
-          <View
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 9,
-              borderCurve: 'continuous',
-              borderWidth: 1,
-              borderColor: '#0004',
-              backgroundColor: COLOURS[name],
-            }}
-          />
-        </Pressable>
-      ))}
-    </View>
   );
 }

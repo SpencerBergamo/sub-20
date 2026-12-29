@@ -1,8 +1,15 @@
-import { SCHEME } from '../cube/colours';
-import type { Cube } from '../cube/cube';
+import { SCHEME, type ColourName } from '../cube/colours';
+import { compose, toStickers, type Cube } from '../cube/cube';
+import { describeHold, holdFor } from '../cube/hold';
 import type { Move } from '../cube/moves';
-import { CORNER_STICKERS, CORNERS, EDGE_STICKERS, EDGES, type Face } from '../cube/stickers';
-import { toStickers } from '../cube/cube';
+import {
+  CENTRE_STICKERS,
+  CORNER_STICKERS,
+  CORNERS,
+  EDGE_STICKERS,
+  EDGES,
+  type Face,
+} from '../cube/stickers';
 import { solveCFOP } from '../solver/cfop';
 
 export const CFOP_PHASES = ['Cross', 'F2L', 'OLL', 'PLL'] as const;
@@ -26,11 +33,18 @@ export type WalkthroughStep = {
   case?: { name: string; algorithmStart: number; keyPieces: KeyPieces };
 };
 
+/** `cube` is in the Hold the Walkthrough begins with. */
 export type Walkthrough = { cube: Cube; moves: Move[]; steps: WalkthroughStep[] };
 
-/** Solves the cube with CFOP and describes each Step. The cube must be in the usual Hold. */
-export function buildWalkthrough(cube: Cube, options?: { twoLook?: boolean }): Walkthrough {
-  const { cross, f2l, oll, pll } = solveCFOP(cube, options);
+type WalkthroughOptions = { twoLook?: boolean; startingColour?: ColourName };
+
+/** Solves a cube as read from the Net with CFOP, and describes each Step. */
+export function buildWalkthrough(
+  scanned: Cube,
+  { twoLook, startingColour = 'white' }: WalkthroughOptions = {},
+): Walkthrough {
+  const cube = compose(scanned, holdFor(startingColour));
+  const { cross, f2l, oll, pll } = solveCFOP(cube, { twoLook });
   const moves: Move[] = [];
   const steps: WalkthroughStep[] = [];
 
@@ -54,8 +68,8 @@ export function buildWalkthrough(cube: Cube, options?: { twoLook?: boolean }): W
     });
   };
 
-  const base = SCHEME.D;
-  const top = SCHEME.U;
+  const base = startingColour;
+  const { top } = describeHold(cube);
   if (cross.length > 0) {
     add(
       {
@@ -129,15 +143,15 @@ export function stepAt(steps: readonly WalkthroughStep[], index: number): number
   return found === -1 ? steps.length - 1 : found;
 }
 
-const TOP_CENTRE = 4;
+const [TOP_CENTRE, , , BOTTOM_CENTRE] = CENTRE_STICKERS;
 
 /** The stickers to highlight on this cube so that a Case can be recognised. */
 export function keyStickers(cube: Cube, keyPieces: KeyPieces): number[] {
+  const colours = toStickers(cube);
   if (keyPieces.kind === 'pair') {
     const { pair } = keyPieces;
-    const corner = CORNERS.findIndex((faces) =>
-      ['D', ...pair].every((f) => faces.includes(f as Face)),
-    );
+    const cornerFaces = [colours[BOTTOM_CENTRE], ...pair];
+    const corner = CORNERS.findIndex((faces) => cornerFaces.every((face) => faces.includes(face)));
     const edge = EDGES.findIndex((faces) => pair.every((face) => faces.includes(face)));
     return [
       ...CORNER_STICKERS[cube.corners.indexOf(corner)],
@@ -150,8 +164,7 @@ export function keyStickers(cube: Cube, keyPieces: KeyPieces): number[] {
     ...(look === 'corners' ? [] : EDGE_STICKERS.slice(0, 4)),
   ].flat();
   if (kind === 'top-sides') return topLayer.filter((sticker) => sticker >= 9);
-  const colours = toStickers(cube);
-  return [TOP_CENTRE, ...topLayer.filter((sticker) => colours[sticker] === 'U')];
+  return [TOP_CENTRE, ...topLayer.filter((sticker) => colours[sticker] === colours[TOP_CENTRE])];
 }
 
 function capitalise(text: string): string {

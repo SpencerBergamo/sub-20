@@ -12,8 +12,8 @@ export const COLOURS = {
 export type ColourName = keyof typeof COLOURS;
 
 /**
- * The standard cube in the app's usual Hold: yellow on top, green facing the user.
- * Opposites: white-yellow, green-blue, red-orange.
+ * The colour of each face on the standard cube. Cube states are read with yellow as U and
+ * green as F; `holdFor` in hold.ts turns them to suit another starting colour.
  */
 export const SCHEME: Record<Face, ColourName> = {
   U: 'yellow',

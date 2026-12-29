@@ -11,8 +11,7 @@ import { MarkButtons } from '@/components/mark-buttons';
 import { MoveList } from '@/components/move-list';
 import { Segments } from '@/components/segments';
 import { TopView } from '@/components/top-view';
-import { SCHEME } from '@/cube/colours';
-import { FACES } from '@/cube/stickers';
+import { describeHold } from '@/cube/hold';
 import { useSavedWalkthrough } from '@/progress';
 import { useSettings } from '@/settings';
 import { useSession } from '@/store';
@@ -33,13 +32,13 @@ const PANEL_HEIGHT = 350;
 export default function WalkthroughScreen() {
   const { resume } = useLocalSearchParams<{ resume?: string }>();
   const cube = useSession((session) => session.cube);
-  const twoLook = useSettings((settings) => settings.twoLook);
+  const { twoLook, startingColour } = useSettings();
   const [opened] = useState((): PlayerProps | null => {
     if (resume) {
       const { saved } = useSavedWalkthrough.getState();
       return saved && { walkthrough: saved.walkthrough, resumeAt: saved.position };
     }
-    return cube && { walkthrough: buildWalkthrough(cube, { twoLook }) };
+    return cube && { walkthrough: buildWalkthrough(cube, { twoLook, startingColour }) };
   });
   return opened ? <Player {...opened} /> : <Redirect href="/" />;
 }
@@ -105,7 +104,7 @@ function Player({ walkthrough, resumeAt }: PlayerProps) {
   };
 
   // Whole-cube Moves change the Hold, so when resuming it may not be the first one.
-  const [top, front] = [0, 2].map((face) => SCHEME[FACES[playback.cube.centres[face]]]);
+  const { top, front } = describeHold(playback.cube);
   const shownCase =
     started && !finished && !recalling && step.case && index >= step.case.algorithmStart
       ? step.case

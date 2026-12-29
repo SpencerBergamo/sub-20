@@ -70,27 +70,31 @@ export function readPieces(
   });
 }
 
-/** The 54 stickers, each named by the face its colour belongs to on a solved cube. */
-export function toStickers(cube: Cube): Face[] {
-  const stickers = new Array<Face>(STICKER_COUNT);
+/** For each of the 54 places, the place its sticker has on a solved cube. */
+export function stickerOrigins(cube: Cube): number[] {
+  const origins = new Array<number>(STICKER_COUNT);
   const place = (
     positions: readonly (readonly number[])[],
-    pieces: readonly (readonly Face[])[],
     placed: readonly number[],
     turns: readonly number[],
   ) =>
     positions.forEach((position, i) =>
-      pieces[placed[i]].forEach((face, j) => {
-        stickers[position[(j + turns[i]) % position.length]] = face;
+      positions[placed[i]].forEach((origin, j) => {
+        origins[position[(j + turns[i]) % position.length]] = origin;
       }),
     );
 
-  place(CORNER_STICKERS, CORNERS, cube.corners, cube.cornerTwists);
-  place(EDGE_STICKERS, EDGES, cube.edges, cube.edgeFlips);
+  place(CORNER_STICKERS, cube.corners, cube.cornerTwists);
+  place(EDGE_STICKERS, cube.edges, cube.edgeFlips);
   CENTRE_STICKERS.forEach((sticker, i) => {
-    stickers[sticker] = FACES[cube.centres[i]];
+    origins[sticker] = CENTRE_STICKERS[cube.centres[i]];
   });
-  return stickers;
+  return origins;
+}
+
+/** The 54 stickers, each named by the face its colour belongs to on a solved cube. */
+export function toStickers(cube: Cube): Face[] {
+  return stickerOrigins(cube).map((origin) => FACES[Math.floor(origin / 9)]);
 }
 
 /** True when every face is one colour, however the whole cube is being held. */
